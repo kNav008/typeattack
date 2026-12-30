@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Attack</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1 class="game-title">TYPE ATTACK</h1>
+            <p class="subtitle">Destroy falling words before they reach the bottom!</p>
+            <button id="start-btn" class="btn">START GAME</button>
+            <div class="high-score-display">
+                <span>High Score: </span><span id="high-score-value">0</span>
+            </div>
+            <div class="instructions">
+                <h3>How to Play</h3>
+                <ul>
+                    <li>Words fall from the top of the screen</li>
+                    <li>Type the word and it will be destroyed on match</li>
+                    <li>Don't let words reach the bottom!</li>
+                    <li>Press <kbd>Esc</kbd> to pause</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div id="game-header">
+                <div class="hud-item">
+                    <span class="hud-label">Score</span>
+                    <span id="score-display">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Level</span>
+                    <span id="level-display">1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Combo</span>
+                    <span id="combo-display">x1</span>
+                </div>
+                <div class="hud-item lives-container">
+                    <span class="hud-label">Lives</span>
+                    <span id="lives-display">❤️❤️❤️</span>
+                </div>
+            </div>
+            <div id="game-area">
+                <canvas id="particle-canvas"></canvas>
+            </div>
+            <div id="input-area">
+                <div class="game-controls">
+                    <button id="pause-btn" class="control-btn" title="Pause">⏸</button>
+                    <button id="play-btn" class="control-btn hidden" title="Play">▶</button>
+                    <button id="stop-btn" class="control-btn" title="Stop">⏹</button>
+                    <button id="mute-btn" class="control-btn" title="Mute Audio">🔊</button>
+                </div>
+                <input type="text" id="type-input" placeholder="Type here..." autocomplete="off" autofocus>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen hidden">
+            <h2>PAUSED</h2>
+            <button id="resume-btn" class="btn">RESUME</button>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen hidden">
+            <h2 class="gameover-title">GAME OVER</h2>
+            <div class="final-stats">
+                <p>Score: <span id="final-score">0</span></p>
+                <p>Level: <span id="final-level">1</span></p>
+                <p>Words Destroyed: <span id="final-words">0</span></p>
+                <p>Max Combo: <span id="final-combo">0</span></p>
+            </div>
+            <div class="new-high-score hidden" id="new-high-score">🏆 NEW HIGH SCORE! 🏆</div>
+            <button id="restart-btn" class="btn">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
